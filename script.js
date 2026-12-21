@@ -97,7 +97,8 @@ function searchPokemon() {
         return;
     }
 
-    console.log(searchTerm);
+    currentPokemon = allPokemon.filter(pokemon => pokemon.name.includes(searchTerm));
+    console.table(currentPokemon);
 }
 
 
