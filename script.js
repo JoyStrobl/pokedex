@@ -21,6 +21,7 @@ async function loadPokemonList() {
         await loadPokemonDetails(data.results);
         currentPokemon = allPokemon.slice();
         renderPokemon();
+        offset += limit;
     } catch (error) {
         console.error("Error loading Pokemon:", error);
     }
