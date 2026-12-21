@@ -80,7 +80,7 @@ function setLoadingState(isLoading) {
 
 function getSearchInput() {
     const searchInput = document.getElementById("searchInput");
-    return searchInput.value;
+    return searchInput.value.trim().toLowerCase();
 }
 
 
