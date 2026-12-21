@@ -65,7 +65,10 @@ function setLoadMoreDisabled(isDisabled) {
     loadMoreButton.disabled = isDisabled;
 }
 
-
+function getSearchInput() {
+    const searchInput = document.getElementById("searchInput");
+    return searchInput.value;
+}
 function setLoadingState(isLoading) {
     const loadingSpinner = document.getElementById("loadingSpinner");
     setLoadMoreDisabled(isLoading);
