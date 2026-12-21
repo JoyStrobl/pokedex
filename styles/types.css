@@ -1,0 +1,73 @@
+/* Pokemon type colors */
+
+.pokemon-card.normal {
+    background-color: #DAD8CF;
+}
+
+.pokemon-card.fire {
+    background-color: #F3D0B5;
+}
+
+.pokemon-card.water {
+    background-color: #BDD8EC;
+}
+
+.pokemon-card.electric {
+    background-color: #F5E5A3;
+}
+
+.pokemon-card.grass {
+    background-color: #BFDED0;
+}
+
+.pokemon-card.ice {
+    background-color: #CBE7EC;
+}
+
+.pokemon-card.fighting {
+    background-color: #E5B8AE;
+}
+
+.pokemon-card.poison {
+    background-color: #D9C5E5;
+}
+
+.pokemon-card.ground {
+    background-color: #E2CEB0;
+}
+
+.pokemon-card.flying {
+    background-color: #CDD5EF;
+}
+
+.pokemon-card.psychic {
+    background-color: #EBC3D6;
+}
+
+.pokemon-card.bug {
+    background-color: #D5E3B6;
+}
+
+.pokemon-card.rock {
+    background-color: #D5CDBB;
+}
+
+.pokemon-card.ghost {
+    background-color: #CCC4DE;
+}
+
+.pokemon-card.dragon {
+    background-color: #C4C8EB;
+}
+
+.pokemon-card.dark {
+    background-color: #C5BDBA;
+}
+
+.pokemon-card.steel {
+    background-color: #D2DBDF;
+}
+
+.pokemon-card.fairy {
+    background-color: #F0D1E2;
+}
