@@ -107,3 +107,43 @@ main {
     margin: 0 auto;
     padding: 0 40px 40px;
 }
+
+/* Search */
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    background-color: var(--color-input);
+    color: var(--color-text);
+}
+
+.search-container button {
+    height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-button);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.search-container button:hover {
+    background-color: var(--color-text);
+}
+
+.search-container input:focus-visible,
+.search-container button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
