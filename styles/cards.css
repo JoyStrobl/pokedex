@@ -22,6 +22,16 @@
     border-radius: 16px;
     background-color: var(--color-white);
     color: var(--color-text);
+    transition: transform 0.2s ease;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-4px);
+}
+
+.pokemon-card:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
 }
 
 
