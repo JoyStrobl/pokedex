@@ -2,14 +2,35 @@ const baseUrl = "https://pokeapi.co/api/v2/pokemon";
 const limit = 20;
 let offset = 0;
 
+let allPokemon = [];
+let currentPokemon = [];
+
+
+async function fetchData(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Error fetching data");
+    }
+    return await response.json();
+}
+
 
 async function loadPokemonList() {
     try {
-        const response = await fetch(`${baseUrl}?limit=${limit}&offset=${offset}`);
-        const data = await response.json();
-        console.log(data);
+        const data = await fetchData(`${baseUrl}?limit=${limit}&offset=${offset}`);
+        await loadPokemonDetails(data.results);
+        currentPokemon = allPokemon.slice();
+        console.log(allPokemon);
     } catch (error) {
-        console.error("Error loading Pokémon:", error);
+        console.error("Error loading Pokemon:", error);
+    }
+}
+
+
+async function loadPokemonDetails(pokemonList) {
+    for (let i = 0; i < pokemonList.length; i++) {
+        const pokemon = await fetchData(pokemonList[i].url);
+        allPokemon.push(pokemon);
     }
 }
 
