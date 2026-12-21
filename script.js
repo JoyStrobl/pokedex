@@ -46,4 +46,11 @@ function renderPokemon() {
 }
 
 
+function initLoadMoreButton() {
+    const loadMoreButton = document.getElementById("loadMoreButton");
+    loadMoreButton.addEventListener("click", loadPokemonList);
+}
+
+
+initLoadMoreButton();
 loadPokemonList();
