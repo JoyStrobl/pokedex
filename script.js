@@ -16,6 +16,7 @@ async function fetchData(url) {
 
 
 async function loadPokemonList() {
+    setLoadMoreDisabled(true);
     try {
         const data = await fetchData(`${baseUrl}?limit=${limit}&offset=${offset}`);
         await loadPokemonDetails(data.results);
@@ -25,6 +26,7 @@ async function loadPokemonList() {
     } catch (error) {
         console.error("Error loading Pokemon:", error);
     }
+    setLoadMoreDisabled(false);
 }
 
 
@@ -49,6 +51,12 @@ function renderPokemon() {
 function initLoadMoreButton() {
     const loadMoreButton = document.getElementById("loadMoreButton");
     loadMoreButton.addEventListener("click", loadPokemonList);
+}
+
+
+function setLoadMoreDisabled(isDisabled) {
+    const loadMoreButton = document.getElementById("loadMoreButton");
+    loadMoreButton.disabled = isDisabled;
 }
 
 
