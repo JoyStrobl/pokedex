@@ -30,4 +30,19 @@ body {
 
 h1 {
     font-weight: 700;
+}.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 40px;
+    color: #373653;
 }
