@@ -31,9 +31,15 @@ async function loadPokemonList() {
 
 
 async function loadPokemonDetails(pokemonList) {
+    const newPokemon = [];
+
     for (let i = 0; i < pokemonList.length; i++) {
         const pokemon = await fetchData(pokemonList[i].url);
-        allPokemon.push(pokemon);
+        newPokemon.push(pokemon);
+    }
+
+    for (let i = 0; i < newPokemon.length; i++) {
+        allPokemon.push(newPokemon[i]);
     }
 }
 
