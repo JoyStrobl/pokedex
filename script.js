@@ -92,6 +92,11 @@ function initSearchButton() {
 
 function searchPokemon() {
     const searchTerm = getSearchInput();
+
+    if (searchTerm.length < 3) {
+        return;
+    }
+
     console.log(searchTerm);
 }
 
