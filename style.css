@@ -147,3 +147,35 @@ main {
     outline: 2px solid var(--color-text);
     outline-offset: 3px;
 }
+
+/* Load more */
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+#loadMoreButton {
+    min-height: 48px;
+    padding: 0 32px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-button);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+#loadMoreButton:hover {
+    background-color: var(--color-text);
+}
+
+#loadMoreButton:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+#loadMoreButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
