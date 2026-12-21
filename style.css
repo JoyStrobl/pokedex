@@ -182,8 +182,6 @@ main {
 
 /* Loading spinner */
 
-/* Loading spinner */
-
 .loading-spinner {
     display: flex;
     flex-direction: column;
@@ -209,7 +207,9 @@ main {
     }
 }
 
-.spinner-icon {
-    width: 48px;
-    height: 48px;
+
+/* Utility classes */
+
+.d-none {
+    display: none;
 }

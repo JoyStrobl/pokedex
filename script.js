@@ -16,7 +16,7 @@ async function fetchData(url) {
 
 
 async function loadPokemonList() {
-    setLoadMoreDisabled(true);
+    setLoadingState(true);
     try {
         const data = await fetchData(`${baseUrl}?limit=${limit}&offset=${offset}`);
         await loadPokemonDetails(data.results);
@@ -26,7 +26,7 @@ async function loadPokemonList() {
     } catch (error) {
         console.error("Error loading Pokemon:", error);
     }
-    setLoadMoreDisabled(false);
+    setLoadingState(false);
 }
 
 
@@ -63,6 +63,18 @@ function initLoadMoreButton() {
 function setLoadMoreDisabled(isDisabled) {
     const loadMoreButton = document.getElementById("loadMoreButton");
     loadMoreButton.disabled = isDisabled;
+}
+
+
+function setLoadingState(isLoading) {
+    const loadingSpinner = document.getElementById("loadingSpinner");
+    setLoadMoreDisabled(isLoading);
+
+    if (isLoading) {
+        loadingSpinner.classList.remove("d-none");
+    } else {
+        loadingSpinner.classList.add("d-none");
+    }
 }
 
 
