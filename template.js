@@ -48,6 +48,7 @@ function getPokemonDialogTemplate(pokemon) {
         ${getPokemonTabsTemplate()}
         ${getPokemonAboutTemplate(pokemon)}
         ${getPokemonStatsTemplate(pokemon)}
+        ${getPokemonNavigationTemplate()}
     `;
 }
 
@@ -103,8 +104,8 @@ function getPokemonAbilityTemplate(ability) {
 function getPokemonTabsTemplate() {
     return `
         <div class="dialog-tabs">
-            <button type="button" id="aboutTab" class="dialog-tab active" aria-label="Show Pokemon information" aria-pressed="true" onclick="showAbout()">About</button>
-            <button type="button" id="statsTab" class="dialog-tab" aria-label="Show Pokemon base stats" aria-pressed="false" onclick="showStats()">Base Stats</button>
+            <button type="button" id="aboutTab" class="dialog-tab active" aria-label="Show Pokemon information" aria-controls="aboutContent" aria-pressed="true" onclick="showAbout()">About</button>
+            <button type="button" id="statsTab" class="dialog-tab" aria-label="Show Pokemon base stats" aria-controls="statsContent" aria-pressed="false" onclick="showStats()">Base Stats</button>
         </div>
     `;
 }
@@ -158,4 +159,18 @@ function formatStatName(name) {
         case "speed": return "Speed";
         default: return name;
     }
+}
+
+
+function getPokemonNavigationTemplate() {
+    return `
+        <div class="dialog-navigation">
+            <button type="button" id="prevButton" class="navigation-button" data-id="prev-button" aria-label="Previous Pokemon" onclick="showPreviousPokemon()">
+                <span aria-hidden="true">‹</span> Previous
+            </button>
+            <button type="button" id="nextButton" class="navigation-button" data-id="next-button" aria-label="Next Pokemon" onclick="showNextPokemon()">
+                Next <span aria-hidden="true">›</span>
+            </button>
+        </div>
+    `;
 }

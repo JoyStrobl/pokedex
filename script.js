@@ -4,6 +4,7 @@ let offset = 0;
 
 let allPokemon = [];
 let currentPokemon = [];
+let currentPokemonIndex = 0;
 
 
 async function fetchData(url) {
@@ -149,10 +150,14 @@ function setLoadMoreVisibility(isVisible) {
 
 function openPokemonDialog(pokemonId) {
     const pokemonDialog = document.getElementById("pokemonDialog");
-    const pokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
-    const pokemon = currentPokemon[pokemonIndex];
 
-    renderPokemonDialog(pokemon);
+    currentPokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
+
+    if (currentPokemonIndex === -1) {
+        return;
+    }
+
+    renderPokemonDialog(currentPokemon[currentPokemonIndex]);
     pokemonDialog.showModal();
     document.body.classList.add("no-scroll");
 }
@@ -161,6 +166,8 @@ function openPokemonDialog(pokemonId) {
 function renderPokemonDialog(pokemon) {
     const pokemonDialogContent = document.getElementById("pokemonDialogContent");
     pokemonDialogContent.innerHTML = getPokemonDialogTemplate(pokemon);
+
+    updateNavigationButtons();
 }
 
 
@@ -213,6 +220,31 @@ function setActiveTab(activeTabId, inactiveTabId) {
 
     activeTab.setAttribute("aria-pressed", "true");
     inactiveTab.setAttribute("aria-pressed", "false");
+}
+
+
+function showPreviousPokemon() {
+    if (currentPokemonIndex > 0) {
+        currentPokemonIndex--;
+        renderPokemonDialog(currentPokemon[currentPokemonIndex]);
+    }
+}
+
+
+function showNextPokemon() {
+    if (currentPokemonIndex < currentPokemon.length - 1) {
+        currentPokemonIndex++;
+        renderPokemonDialog(currentPokemon[currentPokemonIndex]);
+    }
+}
+
+
+function updateNavigationButtons() {
+    const prevButton = document.getElementById("prevButton");
+    const nextButton = document.getElementById("nextButton");
+
+    prevButton.disabled = currentPokemonIndex === 0;
+    nextButton.disabled = currentPokemonIndex === currentPokemon.length - 1;
 }
 
 
