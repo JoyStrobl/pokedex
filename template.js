@@ -26,3 +26,12 @@ function getPokemonTypes(pokemon) {
 function getPokemonTypeTemplate(type) {
     return `<span class="pokemon-type">${type}</span>`;
 }
+
+
+function getNoPokemonFoundTemplate() {
+    return `
+        <li class="not-found">
+            No Pokémon found.
+        </li>
+    `;
+}

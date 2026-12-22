@@ -48,6 +48,11 @@ function renderPokemon() {
     const pokemonList = document.getElementById("pokemonList");
     pokemonList.innerHTML = "";
 
+    if (currentPokemon.length === 0) {
+        pokemonList.innerHTML = getNoPokemonFoundTemplate();
+        return;
+    }
+
     for (let i = 0; i < currentPokemon.length; i++) {
         pokemonList.innerHTML += getPokemonCardTemplate(currentPokemon[i]);
     }
