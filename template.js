@@ -37,16 +37,17 @@ function getNoPokemonFoundTemplate() {
 }
 
 
-function getPokemonCardTemplate(pokemon) {
+function getPokemonDialogTemplate(pokemon) {
     return `
-        <li>
-            <button type="button" class="pokemon-card ${pokemon.types[0].type.name}" data-id="card" aria-label="View ${pokemon.name}" onclick="openPokemonDialog(${pokemon.id})">
-                <span class="pokemon-number">#${pokemon.id}</span>
-                <span class="pokemon-name">${pokemon.name}</span>
-                <img class="pokemon-image" data-id="card-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
-                <span class="pokemon-types">${getPokemonTypes(pokemon)}</span>
-            </button>
-        </li>
+        <div class="dialog-pokemon-header">
+            ${getCloseDialogButtonTemplate()}
+            <span class="dialog-pokemon-number">#${pokemon.id}</span>
+            <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
+        </div>
+        <div class="dialog-pokemon-artwork ${pokemon.types[0].type.name}">
+            <img class="dialog-pokemon-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
+            <div class="pokemon-types">${getPokemonTypes(pokemon)}</div>
+        </div>
     `;
 }
 

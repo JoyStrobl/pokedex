@@ -4,7 +4,7 @@
     width: 440px;
     max-width: calc(100% - 32px);
     margin: auto;
-    padding: 24px;
+    padding: 0;
     border: none;
     border-radius: 24px;
     background-color: var(--color-background);
@@ -19,27 +19,14 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    padding: 24px;
 }
 
 
-/* Pokemon header */
+/* Scroll lock */
 
-.dialog-pokemon-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.dialog-pokemon-number {
-    font-size: 16px;
-}
-
-.dialog-pokemon-name {
-    font-size: 28px;
-    font-weight: 600;
-    text-transform: capitalize;
-    text-align: center;
+.no-scroll {
+    overflow: hidden;
 }
 
 

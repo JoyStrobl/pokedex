@@ -152,8 +152,9 @@ function openPokemonDialog(pokemonId) {
     const pokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
     const pokemon = currentPokemon[pokemonIndex];
 
-    console.log(pokemon);
+    renderPokemonDialog(pokemon);
     pokemonDialog.showModal();
+    document.body.classList.add("no-scroll");
 }
 
 
@@ -180,7 +181,17 @@ function initDialogBackdrop() {
 }
 
 
+function initDialogScrollLock() {
+    const pokemonDialog = document.getElementById("pokemonDialog");
+
+    pokemonDialog.addEventListener("close", () => {
+        document.body.classList.remove("no-scroll");
+    });
+}
+
+
 initLoadMoreButton();
 initSearchButton();
 initDialogBackdrop();
+initDialogScrollLock();
 loadPokemonList();
