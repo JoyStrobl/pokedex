@@ -163,10 +163,11 @@ function openPokemonDialog(pokemonId) {
     document.body.classList.add("no-scroll");
 }
 
+
 function setDialogPosition() {
     const pokemonDialog = document.getElementById("pokemonDialog");
-    const pokemonList = document.getElementById("pokemonList");
-    const topPosition = pokemonList.getBoundingClientRect().top;
+    const searchInput = document.getElementById("searchInput");
+    const topPosition = searchInput.getBoundingClientRect().top;
     const dialogTop = Math.max(16, topPosition);
 
     pokemonDialog.style.top = dialogTop + "px";
