@@ -148,6 +148,12 @@ main {
     outline-offset: 3px;
 }
 
+.search-container input:disabled,
+.search-container button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 /* Load more */
 
 .load-more-container {

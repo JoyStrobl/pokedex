@@ -71,9 +71,19 @@ function setLoadMoreDisabled(isDisabled) {
 }
 
 
+function setSearchDisabled(isDisabled) {
+    const searchInput = document.getElementById("searchInput");
+    const searchButton = document.getElementById("searchButton");
+
+    searchInput.disabled = isDisabled;
+    searchButton.disabled = isDisabled;
+}
+
+
 function setLoadingState(isLoading) {
     const loadingSpinner = document.getElementById("loadingSpinner");
     setLoadMoreDisabled(isLoading);
+    setSearchDisabled(isLoading);
 
     if (isLoading) {
         loadingSpinner.classList.remove("d-none");
