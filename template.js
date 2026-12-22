@@ -141,7 +141,7 @@ function getPokemonStatTemplate(stat) {
                 <span class="stat-value">${stat.base_stat}</span>
             </div>
             <div class="stat-bar" aria-hidden="true">
-                <div class="stat-bar-fill"></div>
+                <div class="stat-bar-fill" style="width: ${stat.base_stat / 255 * 100}%"></div>
             </div>
         </li>
     `;

@@ -217,7 +217,6 @@
 }
 
 .stat-bar-fill {
-    width: 50%;
     height: 100%;
     border-radius: 8px;
     background-color: var(--color-button);
