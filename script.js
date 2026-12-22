@@ -147,6 +147,12 @@ function setLoadMoreVisibility(isVisible) {
 }
 
 
+function openPokemonDialog() {
+    const pokemonDialog = document.getElementById("pokemonDialog");
+    pokemonDialog.showModal();
+}
+
+
 initLoadMoreButton();
 initSearchButton();
 loadPokemonList();
