@@ -44,11 +44,19 @@ function getPokemonDialogTemplate(pokemon) {
             <span class="dialog-pokemon-number">#${pokemon.id}</span>
             <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
         </div>
+        ${getPokemonArtworkTemplate(pokemon)}
+        ${getPokemonTabsTemplate()}
+        ${getPokemonAboutTemplate(pokemon)}
+    `;
+}
+
+
+function getPokemonArtworkTemplate(pokemon) {
+    return `
         <div class="dialog-pokemon-artwork ${pokemon.types[0].type.name}">
             <img class="dialog-pokemon-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
             <div class="pokemon-types">${getPokemonTypes(pokemon)}</div>
         </div>
-        ${getPokemonAboutTemplate(pokemon)}
     `;
 }
 
@@ -88,4 +96,14 @@ function getPokemonAbilities(pokemon) {
 
 function getPokemonAbilityTemplate(ability) {
     return `<li class="pokemon-ability">${ability}</li>`;
+}
+
+
+function getPokemonTabsTemplate() {
+    return `
+        <div class="dialog-tabs">
+            <button type="button" id="aboutTab" class="dialog-tab active" aria-label="Show Pokemon information">About</button>
+            <button type="button" id="statsTab" class="dialog-tab" aria-label="Show Pokemon base stats">Base Stats</button>
+        </div>
+    `;
 }
