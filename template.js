@@ -40,6 +40,7 @@ function getNoPokemonFoundTemplate() {
 function getPokemonDialogTemplate(pokemon) {
     return `
         <div class="dialog-pokemon-header">
+            ${getCloseDialogButtonTemplate()}
             <span class="dialog-pokemon-number">#${pokemon.id}</span>
             <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
         </div>
@@ -47,5 +48,12 @@ function getPokemonDialogTemplate(pokemon) {
             <img class="dialog-pokemon-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
             <div class="pokemon-types">${getPokemonTypes(pokemon)}</div>
         </div>
+    `;
+}
+
+
+function getCloseDialogButtonTemplate() {
+    return `
+        <button type="button" class="dialog-close-button" data-id="close-dialog-button" aria-label="Close dialog" onclick="closePokemonDialog()">×</button>
     `;
 }

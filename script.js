@@ -163,6 +163,12 @@ function renderPokemonDialog(pokemon) {
 }
 
 
+function closePokemonDialog() {
+    const pokemonDialog = document.getElementById("pokemonDialog");
+    pokemonDialog.close();
+}
+
+
 initLoadMoreButton();
 initSearchButton();
 loadPokemonList();
