@@ -147,8 +147,12 @@ function setLoadMoreVisibility(isVisible) {
 }
 
 
-function openPokemonDialog() {
+function openPokemonDialog(pokemonId) {
     const pokemonDialog = document.getElementById("pokemonDialog");
+    const pokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
+    const pokemon = currentPokemon[pokemonIndex];
+
+    console.log(pokemon);
     pokemonDialog.showModal();
 }
 
