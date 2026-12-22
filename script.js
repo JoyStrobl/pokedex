@@ -94,6 +94,7 @@ function initSearchButton() {
     const searchInput = document.getElementById("searchInput");
 
     searchButton.addEventListener("click", searchPokemon);
+    searchInput.addEventListener("input", resetSearch);
 
     searchInput.addEventListener("keydown", event => {
         if (event.key === "Enter") {
@@ -112,6 +113,13 @@ function searchPokemon() {
 
     currentPokemon = allPokemon.filter(pokemon => pokemon.name.includes(searchTerm));
     renderPokemon();
+}
+
+function resetSearch() {
+    if (getSearchInput() === "") {
+        currentPokemon = allPokemon.slice();
+        renderPokemon();
+    }
 }
 
 
