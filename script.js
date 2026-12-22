@@ -47,7 +47,7 @@ async function loadPokemonDetails(pokemonList) {
 
 function renderPokemon() {
     const pokemonList = document.getElementById("pokemonList");
-    pokemonList.innerHTML = "";
+    let content = "";
 
     if (currentPokemon.length === 0) {
         pokemonList.innerHTML = getNoPokemonFoundTemplate();
@@ -55,8 +55,9 @@ function renderPokemon() {
     }
 
     for (let i = 0; i < currentPokemon.length; i++) {
-        pokemonList.innerHTML += getPokemonCardTemplate(currentPokemon[i]);
+        content += getPokemonCardTemplate(currentPokemon[i]);
     }
+    pokemonList.innerHTML = content;
 }
 
 
