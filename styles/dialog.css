@@ -98,3 +98,41 @@
     height: 240px;
     object-fit: contain;
 }
+
+/* Pokemon about */
+
+.dialog-pokemon-about {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: var(--color-white);
+}
+
+.dialog-pokemon-about h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.dialog-pokemon-about p {
+    font-size: 16px;
+}
+
+
+/* Pokemon abilities */
+
+.pokemon-abilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.pokemon-ability {
+    padding: 4px 12px;
+    border-radius: 12px;
+    background-color: var(--color-input);
+    font-size: 16px;
+    text-transform: capitalize;
+}
