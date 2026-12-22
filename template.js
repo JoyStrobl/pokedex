@@ -136,8 +136,13 @@ function getPokemonStats(pokemon) {
 function getPokemonStatTemplate(stat) {
     return `
         <li class="pokemon-stat">
-            <span class="stat-name">${formatStatName(stat.stat.name)}</span>
-            <span class="stat-value">${stat.base_stat}</span>
+            <div class="stat-info">
+                <span class="stat-name">${formatStatName(stat.stat.name)}</span>
+                <span class="stat-value">${stat.base_stat}</span>
+            </div>
+            <div class="stat-bar" aria-hidden="true">
+                <div class="stat-bar-fill"></div>
+            </div>
         </li>
     `;
 }
