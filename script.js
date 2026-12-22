@@ -112,13 +112,27 @@ function searchPokemon() {
     }
 
     currentPokemon = allPokemon.filter(pokemon => pokemon.name.includes(searchTerm));
+    setLoadMoreVisibility(false);
     renderPokemon();
 }
+
 
 function resetSearch() {
     if (getSearchInput() === "") {
         currentPokemon = allPokemon.slice();
+        setLoadMoreVisibility(true);
         renderPokemon();
+    }
+}
+
+
+function setLoadMoreVisibility(isVisible) {
+    const loadMoreButton = document.getElementById("loadMoreButton");
+
+    if (isVisible) {
+        loadMoreButton.classList.remove("d-none");
+    } else {
+        loadMoreButton.classList.add("d-none");
     }
 }
 
