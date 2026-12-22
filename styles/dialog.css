@@ -170,3 +170,7 @@
     outline: 2px solid var(--color-text);
     outline-offset: 3px;
 }
+
+.dialog-pokemon-about.d-none {
+    display: none;
+}

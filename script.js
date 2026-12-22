@@ -190,6 +190,32 @@ function initDialogScrollLock() {
 }
 
 
+function showAbout() {
+    document.getElementById("aboutContent").classList.remove("d-none");
+    document.getElementById("statsContent").classList.add("d-none");
+    setActiveTab("aboutTab", "statsTab");
+}
+
+
+function showStats() {
+    document.getElementById("aboutContent").classList.add("d-none");
+    document.getElementById("statsContent").classList.remove("d-none");
+    setActiveTab("statsTab", "aboutTab");
+}
+
+
+function setActiveTab(activeTabId, inactiveTabId) {
+    const activeTab = document.getElementById(activeTabId);
+    const inactiveTab = document.getElementById(inactiveTabId);
+
+    activeTab.classList.add("active");
+    inactiveTab.classList.remove("active");
+
+    activeTab.setAttribute("aria-pressed", "true");
+    inactiveTab.setAttribute("aria-pressed", "false");
+}
+
+
 initLoadMoreButton();
 initSearchButton();
 initDialogBackdrop();

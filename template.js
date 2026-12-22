@@ -47,6 +47,7 @@ function getPokemonDialogTemplate(pokemon) {
         ${getPokemonArtworkTemplate(pokemon)}
         ${getPokemonTabsTemplate()}
         ${getPokemonAboutTemplate(pokemon)}
+        ${getPokemonStatsTemplate()}
     `;
 }
 
@@ -70,7 +71,7 @@ function getCloseDialogButtonTemplate() {
 
 function getPokemonAboutTemplate(pokemon) {
     return `
-        <div class="dialog-pokemon-about">
+        <div id="aboutContent" class="dialog-pokemon-about">
             <h3>About</h3>
             <p>Height: ${pokemon.height / 10} m</p>
             <p>Weight: ${pokemon.weight / 10} kg</p>
@@ -102,8 +103,17 @@ function getPokemonAbilityTemplate(ability) {
 function getPokemonTabsTemplate() {
     return `
         <div class="dialog-tabs">
-            <button type="button" id="aboutTab" class="dialog-tab active" aria-label="Show Pokemon information">About</button>
-            <button type="button" id="statsTab" class="dialog-tab" aria-label="Show Pokemon base stats">Base Stats</button>
+            <button type="button" id="aboutTab" class="dialog-tab active" aria-label="Show Pokemon information" aria-pressed="true" onclick="showAbout()">About</button>
+            <button type="button" id="statsTab" class="dialog-tab" aria-label="Show Pokemon base stats" aria-pressed="false" onclick="showStats()">Base Stats</button>
+        </div>
+    `;
+}
+
+
+function getPokemonStatsTemplate() {
+    return `
+        <div id="statsContent" class="dialog-pokemon-about d-none">
+            <h3>Base Stats</h3>
         </div>
     `;
 }
