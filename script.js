@@ -1,6 +1,7 @@
 const baseUrl = "https://pokeapi.co/api/v2/pokemon";
 const limit = 20;
 let offset = 0;
+let hasMorePokemon = true;
 
 let allPokemon = [];
 let currentPokemon = [];
@@ -18,14 +19,14 @@ async function fetchData(url) {
 
 async function loadPokemonList() {
     setLoadingState(true);
+    hideErrorMessage();
     try {
         const data = await fetchData(`${baseUrl}?limit=${limit}&offset=${offset}`);
         await loadPokemonDetails(data.results);
-        currentPokemon = allPokemon.slice();
-        renderPokemon();
-        offset += limit;
+        updatePokemonList(data);
     } catch (error) {
         console.error("Error loading Pokemon:", error);
+        showErrorMessage();
     }
     setLoadingState(false);
 }
@@ -45,6 +46,15 @@ async function loadPokemonDetails(pokemonList) {
 }
 
 
+function updatePokemonList(data) {
+    currentPokemon = allPokemon.slice();
+    offset += limit;
+    hasMorePokemon = data.next !== null;
+    setLoadMoreVisibility(hasMorePokemon);
+    renderPokemon();
+}
+
+
 function renderPokemon() {
     const pokemonList = document.getElementById("pokemonList");
     let content = "";
@@ -58,6 +68,18 @@ function renderPokemon() {
         content += getPokemonCardTemplate(currentPokemon[i]);
     }
     pokemonList.innerHTML = content;
+}
+
+
+function showErrorMessage() {
+    const errorMessage = document.getElementById("errorMessage");
+    errorMessage.classList.remove("d-none");
+}
+
+
+function hideErrorMessage() {
+    const errorMessage = document.getElementById("errorMessage");
+    errorMessage.classList.add("d-none");
 }
 
 
@@ -132,7 +154,7 @@ function searchPokemon() {
 function resetSearch() {
     if (getSearchInput() === "") {
         currentPokemon = allPokemon.slice();
-        setLoadMoreVisibility(true);
+        setLoadMoreVisibility(hasMorePokemon);
         renderPokemon();
     }
 }

@@ -213,6 +213,18 @@ main {
 }
 
 
+/* Error message */
+
+.error-message {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: var(--border-radius);
+    background-color: #F3DEDE;
+    color: #873D3D;
+    font-size: 16px;
+    text-align: center;
+}
+
 /* Utility classes */
 
 .d-none {
