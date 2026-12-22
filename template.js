@@ -66,6 +66,26 @@ function getPokemonAboutTemplate(pokemon) {
             <h3>About</h3>
             <p>Height: ${pokemon.height / 10} m</p>
             <p>Weight: ${pokemon.weight / 10} kg</p>
+            <p>Abilities:</p>
+            <ul class="pokemon-abilities">
+                ${getPokemonAbilities(pokemon)}
+            </ul>
         </div>
     `;
+}
+
+
+function getPokemonAbilities(pokemon) {
+    let abilities = "";
+
+    for (let i = 0; i < pokemon.abilities.length; i++) {
+        abilities += getPokemonAbilityTemplate(pokemon.abilities[i].ability.name);
+    }
+
+    return abilities;
+}
+
+
+function getPokemonAbilityTemplate(ability) {
+    return `<li class="pokemon-ability">${ability}</li>`;
 }
