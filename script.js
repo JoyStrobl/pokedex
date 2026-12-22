@@ -169,6 +169,18 @@ function closePokemonDialog() {
 }
 
 
+function initDialogBackdrop() {
+    const pokemonDialog = document.getElementById("pokemonDialog");
+
+    pokemonDialog.addEventListener("click", event => {
+        if (event.target === pokemonDialog) {
+            closePokemonDialog();
+        }
+    });
+}
+
+
 initLoadMoreButton();
 initSearchButton();
+initDialogBackdrop();
 loadPokemonList();
