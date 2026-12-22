@@ -3,8 +3,7 @@
 #pokemonDialog {
     width: 440px;
     max-width: calc(100% - 32px);
-    max-height: calc(100% - 64px);
-    top: 196px;
+    top: 16px;
     bottom: auto;
     margin: 0 auto;
     padding: 0;

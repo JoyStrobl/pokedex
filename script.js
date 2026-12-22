@@ -150,7 +150,6 @@ function setLoadMoreVisibility(isVisible) {
 
 function openPokemonDialog(pokemonId) {
     const pokemonDialog = document.getElementById("pokemonDialog");
-
     currentPokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
 
     if (currentPokemonIndex === -1) {
@@ -158,8 +157,19 @@ function openPokemonDialog(pokemonId) {
     }
 
     renderPokemonDialog(currentPokemon[currentPokemonIndex]);
+    setDialogPosition();
     pokemonDialog.showModal();
     document.body.classList.add("no-scroll");
+}
+
+function setDialogPosition() {
+    const pokemonDialog = document.getElementById("pokemonDialog");
+    const pokemonList = document.getElementById("pokemonList");
+    const topPosition = pokemonList.getBoundingClientRect().top;
+    const dialogTop = Math.max(16, topPosition);
+
+    pokemonDialog.style.top = dialogTop + "px";
+    pokemonDialog.style.maxHeight = `calc(100% - ${dialogTop + 16}px)`;
 }
 
 
