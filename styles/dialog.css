@@ -11,6 +11,7 @@
     border-radius: 24px;
     background-color: var(--color-background);
     color: var(--color-text);
+    scrollbar-gutter: stable both-edges;
 }
 
 #pokemonDialog::backdrop {
