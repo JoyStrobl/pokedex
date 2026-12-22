@@ -35,3 +35,10 @@ function getNoPokemonFoundTemplate() {
         </li>
     `;
 }
+
+
+function getPokemonDialogTemplate(pokemon) {
+    return `
+        <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
+    `;
+}

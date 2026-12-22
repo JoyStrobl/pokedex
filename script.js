@@ -152,8 +152,14 @@ function openPokemonDialog(pokemonId) {
     const pokemonIndex = currentPokemon.findIndex(pokemon => pokemon.id === pokemonId);
     const pokemon = currentPokemon[pokemonIndex];
 
-    console.log(pokemon);
+    renderPokemonDialog(pokemon);
     pokemonDialog.showModal();
+}
+
+
+function renderPokemonDialog(pokemon) {
+    const pokemonDialogContent = document.getElementById("pokemonDialogContent");
+    pokemonDialogContent.innerHTML = getPokemonDialogTemplate(pokemon);
 }
 
 
