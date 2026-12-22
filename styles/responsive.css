@@ -21,6 +21,11 @@
     .pokemon-list {
         grid-template-columns: repeat(5, 1fr);
     }
+
+    #pokemonDialog {
+        top: 196px;
+        max-height: calc(100% - 228px);
+    }
 }
 
 
@@ -49,6 +54,11 @@
 
     .pokemon-image {
         height: 128px;
+    }
+
+    #pokemonDialog {
+        top: 174px;
+        max-height: calc(100% - 198px);
     }
 }
 
@@ -85,6 +95,11 @@
     .search-container button {
         padding: 0 16px;
     }
+
+    #pokemonDialog {
+        top: 164px;
+        max-height: calc(100% - 180px);
+    }
 }
 
 
@@ -115,6 +130,12 @@
 
     .pokemon-type {
         padding: 4px 8px;
+    }
+
+    #pokemonDialog {
+        top: 204px;
+        max-width: calc(100% - 16px);
+        max-height: calc(100% - 220px);
     }
 
     #pokemonDialogContent {
@@ -200,7 +221,8 @@
     }
 
     #pokemonDialog {
-        max-width: calc(100% - 16px);
+        top: 16px;
+        max-height: calc(100% - 228px);
     }
 
     #pokemonDialogContent {
