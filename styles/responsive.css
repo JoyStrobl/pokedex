@@ -2,7 +2,7 @@
 
 @media (min-width: 1280px) {
     .pokemon-list {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
 
@@ -19,9 +19,8 @@
     }
 
     .pokemon-list {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-
 }
 
 
@@ -41,7 +40,7 @@
     }
 
     .pokemon-list {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .pokemon-card {
@@ -51,7 +50,6 @@
     .pokemon-image {
         height: 128px;
     }
-
 }
 
 
@@ -76,7 +74,7 @@
     }
 
     .pokemon-list {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
     }
 
@@ -87,7 +85,6 @@
     .search-container button {
         padding: 0 16px;
     }
-
 }
 
 
@@ -95,7 +92,7 @@
 
 @media (max-width: 599px) {
     .pokemon-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .pokemon-card {
@@ -119,7 +116,6 @@
     .pokemon-type {
         padding: 4px 8px;
     }
-
 
     #pokemonDialogContent {
         padding: 16px;
@@ -173,9 +169,9 @@
     }
 
     .pokemon-list {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
-}
 
     .pokemon-card {
         padding: 8px;
@@ -203,6 +199,10 @@
         width: 100%;
     }
 
+    #pokemonDialog {
+        max-width: calc(100% - 16px);
+    }
+
     #pokemonDialogContent {
         padding: 12px;
     }
@@ -221,5 +221,45 @@
 
     .navigation-button {
         gap: 4px;
+    }
+}
+
+
+/* Dialog on small screen heights */
+
+@media (max-height: 1000px) {
+    #pokemonDialogContent {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .dialog-pokemon-artwork {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .dialog-pokemon-image {
+        height: 160px;
+    }
+
+    .dialog-pokemon-about {
+        padding: 12px;
+        gap: 8px;
+    }
+}
+
+
+@media (max-height: 800px) {
+    #pokemonDialogContent {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .dialog-pokemon-image {
+        height: 100px;
+    }
+
+    .dialog-pokemon-artwork {
+        padding: 8px;
     }
 }
