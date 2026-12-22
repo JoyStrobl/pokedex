@@ -1,73 +1,89 @@
-/* Pokemon type colors */
-
-.pokemon-card.normal {
+.pokemon-card.normal,
+.dialog-pokemon-artwork.normal {
     background-color: #DAD8CF;
 }
 
-.pokemon-card.fire {
+.pokemon-card.fire,
+.dialog-pokemon-artwork.fire {
     background-color: #F3D0B5;
 }
 
-.pokemon-card.water {
+.pokemon-card.water,
+.dialog-pokemon-artwork.water {
     background-color: #BDD8EC;
 }
 
-.pokemon-card.electric {
+.pokemon-card.electric,
+.dialog-pokemon-artwork.electric {
     background-color: #F5E5A3;
 }
 
-.pokemon-card.grass {
+.pokemon-card.grass,
+.dialog-pokemon-artwork.grass {
     background-color: #BFDED0;
 }
 
-.pokemon-card.ice {
+.pokemon-card.ice,
+.dialog-pokemon-artwork.ice {
     background-color: #CBE7EC;
 }
 
-.pokemon-card.fighting {
+.pokemon-card.fighting,
+.dialog-pokemon-artwork.fighting {
     background-color: #E5B8AE;
 }
 
-.pokemon-card.poison {
+.pokemon-card.poison,
+.dialog-pokemon-artwork.poison {
     background-color: #D9C5E5;
 }
 
-.pokemon-card.ground {
+.pokemon-card.ground,
+.dialog-pokemon-artwork.ground {
     background-color: #E2CEB0;
 }
 
-.pokemon-card.flying {
+.pokemon-card.flying,
+.dialog-pokemon-artwork.flying {
     background-color: #CDD5EF;
 }
 
-.pokemon-card.psychic {
+.pokemon-card.psychic,
+.dialog-pokemon-artwork.psychic {
     background-color: #EBC3D6;
 }
 
-.pokemon-card.bug {
+.pokemon-card.bug,
+.dialog-pokemon-artwork.bug {
     background-color: #D5E3B6;
 }
 
-.pokemon-card.rock {
+.pokemon-card.rock,
+.dialog-pokemon-artwork.rock {
     background-color: #D5CDBB;
 }
 
-.pokemon-card.ghost {
+.pokemon-card.ghost,
+.dialog-pokemon-artwork.ghost {
     background-color: #CCC4DE;
 }
 
-.pokemon-card.dragon {
+.pokemon-card.dragon,
+.dialog-pokemon-artwork.dragon {
     background-color: #C4C8EB;
 }
 
-.pokemon-card.dark {
+.pokemon-card.dark,
+.dialog-pokemon-artwork.dark {
     background-color: #C5BDBA;
 }
 
-.pokemon-card.steel {
+.pokemon-card.steel,
+.dialog-pokemon-artwork.steel {
     background-color: #D2DBDF;
 }
 
-.pokemon-card.fairy {
+.pokemon-card.fairy,
+.dialog-pokemon-artwork.fairy {
     background-color: #F0D1E2;
 }

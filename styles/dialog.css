@@ -1,0 +1,62 @@
+/* Dialog */
+
+#pokemonDialog {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    margin: auto;
+    padding: 24px;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+#pokemonDialog::backdrop {
+    background-color: rgba(55, 54, 83, 0.6);
+}
+
+#pokemonDialogContent {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* Pokemon header */
+
+.dialog-pokemon-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.dialog-pokemon-number {
+    font-size: 16px;
+}
+
+.dialog-pokemon-name {
+    font-size: 28px;
+    font-weight: 600;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+
+/* Pokemon artwork */
+
+.dialog-pokemon-artwork {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.dialog-pokemon-image {
+    width: 100%;
+    max-width: 240px;
+    height: 240px;
+    object-fit: contain;
+}

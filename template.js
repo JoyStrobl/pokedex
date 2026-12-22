@@ -39,6 +39,13 @@ function getNoPokemonFoundTemplate() {
 
 function getPokemonDialogTemplate(pokemon) {
     return `
-        <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
+        <div class="dialog-pokemon-header">
+            <span class="dialog-pokemon-number">#${pokemon.id}</span>
+            <h2 class="dialog-pokemon-name">${pokemon.name}</h2>
+        </div>
+        <div class="dialog-pokemon-artwork ${pokemon.types[0].type.name}">
+            <img class="dialog-pokemon-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
+            <div class="pokemon-types">${getPokemonTypes(pokemon)}</div>
+        </div>
     `;
 }
