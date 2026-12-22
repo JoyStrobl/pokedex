@@ -30,7 +30,7 @@ function getPokemonTypeTemplate(type) {
 
 function getNoPokemonFoundTemplate() {
     return `
-        <li class="not-found">
+        <li class="not-found" data-id="not-found">
             No Pokémon found.
         </li>
     `;
