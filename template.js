@@ -47,7 +47,7 @@ function getPokemonDialogTemplate(pokemon) {
         ${getPokemonArtworkTemplate(pokemon)}
         ${getPokemonTabsTemplate()}
         ${getPokemonAboutTemplate(pokemon)}
-        ${getPokemonStatsTemplate()}
+        ${getPokemonStatsTemplate(pokemon)}
     `;
 }
 
@@ -110,10 +110,34 @@ function getPokemonTabsTemplate() {
 }
 
 
-function getPokemonStatsTemplate() {
+function getPokemonStatsTemplate(pokemon) {
     return `
         <div id="statsContent" class="dialog-pokemon-about d-none">
             <h3>Base Stats</h3>
+            <ul class="pokemon-stats">
+                ${getPokemonStats(pokemon)}
+            </ul>
         </div>
+    `;
+}
+
+
+function getPokemonStats(pokemon) {
+    let stats = "";
+
+    for (let i = 0; i < pokemon.stats.length; i++) {
+        stats += getPokemonStatTemplate(pokemon.stats[i]);
+    }
+
+    return stats;
+}
+
+
+function getPokemonStatTemplate(stat) {
+    return `
+        <li class="pokemon-stat">
+            <span class="stat-name">${stat.stat.name}</span>
+            <span class="stat-value">${stat.base_stat}</span>
+        </li>
     `;
 }
