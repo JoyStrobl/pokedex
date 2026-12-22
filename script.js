@@ -86,7 +86,15 @@ function getSearchInput() {
 
 function initSearchButton() {
     const searchButton = document.getElementById("searchButton");
+    const searchInput = document.getElementById("searchInput");
+
     searchButton.addEventListener("click", searchPokemon);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchPokemon();
+        }
+    });
 }
 
 
