@@ -136,8 +136,21 @@ function getPokemonStats(pokemon) {
 function getPokemonStatTemplate(stat) {
     return `
         <li class="pokemon-stat">
-            <span class="stat-name">${stat.stat.name}</span>
+            <span class="stat-name">${formatStatName(stat.stat.name)}</span>
             <span class="stat-value">${stat.base_stat}</span>
         </li>
     `;
+}
+
+
+function formatStatName(name) {
+    switch (name) {
+        case "hp": return "HP";
+        case "attack": return "Attack";
+        case "defense": return "Defense";
+        case "special-attack": return "Special Attack";
+        case "special-defense": return "Special Defense";
+        case "speed": return "Speed";
+        default: return name;
+    }
 }
