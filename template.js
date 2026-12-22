@@ -48,6 +48,7 @@ function getPokemonDialogTemplate(pokemon) {
             <img class="dialog-pokemon-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
             <div class="pokemon-types">${getPokemonTypes(pokemon)}</div>
         </div>
+        ${getPokemonAboutTemplate(pokemon)}
     `;
 }
 
@@ -55,5 +56,16 @@ function getPokemonDialogTemplate(pokemon) {
 function getCloseDialogButtonTemplate() {
     return `
         <button type="button" class="dialog-close-button" data-id="close-dialog-button" aria-label="Close dialog" onclick="closePokemonDialog()">×</button>
+    `;
+}
+
+
+function getPokemonAboutTemplate(pokemon) {
+    return `
+        <div class="dialog-pokemon-about">
+            <h3>About</h3>
+            <p>Height: ${pokemon.height / 10} m</p>
+            <p>Weight: ${pokemon.weight / 10} kg</p>
+        </div>
     `;
 }
