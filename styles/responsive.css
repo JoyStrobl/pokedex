@@ -1,0 +1,225 @@
+/* Desktop */
+
+@media (min-width: 1280px) {
+    .pokemon-list {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+
+/* Small desktop */
+
+@media (max-width: 1279px) {
+    header {
+        padding: 32px;
+    }
+
+    main {
+        padding: 0 32px 32px;
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+    header {
+        padding: 24px;
+    }
+
+    main {
+        padding: 0 24px 24px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pokemon-card {
+        padding: 12px;
+    }
+
+    .pokemon-image {
+        height: 128px;
+    }
+}
+
+
+/* Small tablet */
+
+@media (max-width: 767px) {
+    header {
+        padding: 24px 16px;
+    }
+
+    main {
+        padding: 0 16px 24px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .search-container {
+        margin-top: 20px;
+    }
+
+    .search-container button {
+        padding: 0 16px;
+    }
+}
+
+
+/* Smartphone */
+
+@media (max-width: 599px) {
+    .pokemon-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pokemon-card {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .pokemon-name {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .pokemon-image {
+        height: 120px;
+    }
+
+    .pokemon-types {
+        gap: 4px;
+    }
+
+    .pokemon-type {
+        padding: 4px 8px;
+    }
+
+    #pokemonDialogContent {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .dialog-pokemon-name {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .dialog-pokemon-header {
+        padding-top: 40px;
+    }
+
+    .dialog-pokemon-artwork {
+        padding: 16px;
+    }
+
+    .dialog-pokemon-image {
+        height: 180px;
+    }
+
+    .dialog-pokemon-about {
+        padding: 12px;
+    }
+
+    .dialog-navigation {
+        gap: 8px;
+    }
+
+    .navigation-button {
+        padding: 8px;
+    }
+}
+
+
+/* Small smartphone */
+
+@media (max-width: 399px) {
+    header {
+        padding: 20px 12px;
+    }
+
+    main {
+        padding: 0 12px 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .pokemon-card {
+        padding: 8px;
+    }
+
+    .pokemon-image {
+        height: 100px;
+    }
+
+    .pokemon-type {
+        padding: 4px 6px;
+    }
+
+    .search-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-container input {
+        flex: auto;
+        width: 100%;
+    }
+
+    .search-container button {
+        width: 100%;
+    }
+
+    #pokemonDialog {
+        max-width: calc(100% - 16px);
+    }
+
+    #pokemonDialogContent {
+        padding: 12px;
+    }
+
+    .dialog-pokemon-image {
+        height: 160px;
+    }
+
+    .dialog-pokemon-name {
+        font-size: 22px;
+    }
+
+    .dialog-tab {
+        padding: 8px;
+    }
+
+    .navigation-button {
+        gap: 4px;
+    }
+}
